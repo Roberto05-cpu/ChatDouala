@@ -24,27 +24,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        title: Text(
-          "ChatDouala",
-          style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
-              color: Colors.green
-          ),
-        ),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.camera_alt_outlined),
-            onPressed: () {},
-          ),
-          IconButton(
-              onPressed: () {},
-              icon: Icon(Icons.more_vert)
-          )
-        ],
-      ),
       body: IndexedStack(
         index: _currentIndex,
         children: const [

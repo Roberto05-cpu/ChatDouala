@@ -2,6 +2,7 @@
 class Contact {
 
   const Contact({
+    required this.id,
     required this.name,
     required this.time,
     required this.avatar ,
@@ -10,6 +11,7 @@ class Contact {
     this.isOnline = false
   });
 
+  final String id;
   final String name;
   final String lastMessage;
   final String time;

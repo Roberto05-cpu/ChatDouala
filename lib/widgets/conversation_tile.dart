@@ -1,4 +1,5 @@
 import 'package:chat_douala/models/contact.dart';
+import 'package:chat_douala/pages/chat_screen.dart';
 import 'package:flutter/material.dart';
 
 class ConversationTile extends StatelessWidget {
@@ -43,6 +44,14 @@ class ConversationTile extends StatelessWidget {
             )
         ],
       ),
+      onTap: () {
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ChatScreen(contact: contact,)
+            )
+        );
+      },
     );
   }
 }

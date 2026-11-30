@@ -2,14 +2,14 @@
 import 'package:chat_douala/models/contact.dart';
 
 final List<Contact> contacts = [
-  const Contact(
+  Contact(
       id: "arsene_001",
       name: "Arsene",
       time: "20:10",
       avatar: "assets/images/img1.jpg",
       lastMessage: "Yo bro xdkw"
   ),
-  const Contact(
+   Contact(
     id: "stephane_001",
     name: "Stéphane",
     lastMessage: "Merci beaucoup !",
@@ -17,14 +17,14 @@ final List<Contact> contacts = [
     avatar: "assets/images/img2.jpg",
     unreadCount: 0,
   ),
-  const Contact(
+  Contact(
       id: "yaouba_001",
       name: "Yaouba",
       time: "20:10",
       avatar: "assets/images/img3.jpg",
       lastMessage: "Yo bro xdkw"
   ),
-  const Contact(
+  Contact(
       id: "blanche_001",
       name: "Blanche",
       time: "16:30",
@@ -32,7 +32,7 @@ final List<Contact> contacts = [
       lastMessage: "Bonsoir",
       unreadCount: 2
   ),
-  const Contact(
+  Contact(
       id: "ariol_001",
       name: "Ariol",
       time: "10:50",
@@ -40,7 +40,7 @@ final List<Contact> contacts = [
       lastMessage: "j'arrive man",
       unreadCount: 1,
   ),
-  const Contact(
+  Contact(
       id: "leathicia_001",
       name: "Leathicia",
       time: "15:10",

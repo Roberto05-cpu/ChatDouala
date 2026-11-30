@@ -4,8 +4,13 @@ import 'package:flutter/material.dart';
 
 class ConversationTile extends StatelessWidget {
   final Contact contact;
+  final VoidCallback onTap;
   
-  const ConversationTile({super.key, required this.contact});
+  const ConversationTile({
+    super.key,
+    required this.contact,
+    required this.onTap
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -44,14 +49,7 @@ class ConversationTile extends StatelessWidget {
             )
         ],
       ),
-      onTap: () {
-        Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => ChatScreen(contact: contact,)
-            )
-        );
-      },
+      onTap: onTap,
     );
   }
 }

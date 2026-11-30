@@ -26,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       body: IndexedStack(
         index: _currentIndex,
-        children: const [
+        children: [
           ConversationsScreen(),
           UpdateScreen(),
           CommunitiesScreen(),

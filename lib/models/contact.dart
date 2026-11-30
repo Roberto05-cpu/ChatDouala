@@ -18,4 +18,19 @@ class Contact {
   final String avatar;
   final int unreadCount;
   final bool isOnline ;
+
+  Contact copyWith({
+    String? lastMessage,
+    String? time,
+    int? unreadCount,
+  }) {
+    return Contact(
+        id: id,
+        name: name,
+        time: time ?? this.time,
+        avatar: avatar,
+        lastMessage: lastMessage ?? this.lastMessage,
+        unreadCount: unreadCount ?? this.unreadCount
+    );
+  }
 }

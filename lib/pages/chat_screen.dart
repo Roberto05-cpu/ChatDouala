@@ -74,6 +74,13 @@ class _ChatScreenState extends State<ChatScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
+        leading: IconButton(
+            onPressed: () {
+              final lastMessage = _messages.isNotEmpty ? _messages.last : null;
+              Navigator.pop(context, lastMessage);
+            },
+            icon: const Icon(Icons.arrow_back)
+        ),
         title: Row(
           children: [
             CircleAvatar(

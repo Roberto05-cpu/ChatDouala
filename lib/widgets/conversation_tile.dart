@@ -1,5 +1,4 @@
 import 'package:chat_douala/models/contact.dart';
-import 'package:chat_douala/pages/chat_screen.dart';
 import 'package:flutter/material.dart';
 
 class ConversationTile extends StatelessWidget {
@@ -12,8 +11,15 @@ class ConversationTile extends StatelessWidget {
     required this.onTap
   });
 
+  String _formatTime(DateTime time) {
+    return '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+  }
+
   @override
   Widget build(BuildContext context) {
+    final lastMessageTime = contact.messages.isEmpty ?
+        "" : _formatTime(contact.messages.last.time);
+
     return ListTile(
       leading: CircleAvatar(
         radius: 28,
@@ -33,7 +39,7 @@ class ConversationTile extends StatelessWidget {
       trailing: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(contact.time),
+          Text(lastMessageTime),
 
           if (contact.unreadCount > 0)
             CircleAvatar(

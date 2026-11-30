@@ -23,27 +23,19 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
     _contacts = List.from(contacts);
   }
 
-  String _formatTime(DateTime time) {
-    return '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
-  }
-
   Future<void> _openChat(Contact contact) async {
     final index = _contacts.indexWhere((c) => c.id == contact.id);
 
-    final result = await Navigator.push(
+    await Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => ChatScreen(contact: _contacts[index],)
+            builder: (context) => ChatScreen(contact: _contacts[index])
         )
     );
 
-    if (result != null && mounted) {
+    if (mounted) {
       setState(() {
-        _contacts[index] = _contacts[index].copyWith(
-          lastMessage: result.content,
-          time: _formatTime(result.time),
-          unreadCount: 0
-        );
+        _contacts[index] = _contacts[index].copyWith(unreadCount: 0);
       });
     }
   }

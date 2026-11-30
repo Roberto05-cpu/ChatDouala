@@ -10,4 +10,6 @@ class Message {
   final String senderId;
   final String content;
   final DateTime time;
+
+  bool get isMe => senderId == "me";
 }

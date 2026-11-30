@@ -13,35 +13,8 @@ class ChatScreen extends StatefulWidget {
 }
 
 class _ChatScreenState extends State<ChatScreen> {
-  final String currentUserId = 'user_001';
+  final String currentUserId = 'me';
   final TextEditingController _messageController = TextEditingController();
-  late final List<Message> _messages;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _messages = [
-      Message(
-        id: 'msg_001',
-        senderId: widget.contact.id,
-        content: 'Salut ! Comment tu vas ?',
-        time: DateTime.now().subtract(const Duration(minutes: 15)),
-      ),
-      Message(
-        id: 'msg_002',
-        senderId: currentUserId,
-        content: 'Je vais très bien, merci ! Et toi ?',
-        time: DateTime.now().subtract(const Duration(minutes: 12)),
-      ),
-      Message(
-        id: 'msg_003',
-        senderId: widget.contact.id,
-        content: 'Je vais bien également',
-        time: DateTime.now().subtract(const Duration(minutes: 8)),
-      ),
-    ];
-  }
 
   void _sendMessage() {
     final text = _messageController.text.trim();
@@ -49,7 +22,7 @@ class _ChatScreenState extends State<ChatScreen> {
     if (text.isEmpty) return;
 
     setState(() {
-      _messages.add(
+      widget.contact.messages.add(
         Message(
             id: DateTime.now().microsecondsSinceEpoch.toString(),
             senderId: currentUserId,
@@ -58,10 +31,10 @@ class _ChatScreenState extends State<ChatScreen> {
         )
       );
     });
-    
+
     _messageController.clear();
   }
-  
+
   @override
   void dispose() {
     _messageController.dispose();
@@ -76,8 +49,7 @@ class _ChatScreenState extends State<ChatScreen> {
         backgroundColor: Colors.white,
         leading: IconButton(
             onPressed: () {
-              final lastMessage = _messages.isNotEmpty ? _messages.last : null;
-              Navigator.pop(context, lastMessage);
+              Navigator.pop(context);
             },
             icon: const Icon(Icons.arrow_back)
         ),
@@ -123,10 +95,10 @@ class _ChatScreenState extends State<ChatScreen> {
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.symmetric(vertical: 10),
-              itemCount: _messages.length,
+              itemCount: widget.contact.messages.length,
               itemBuilder: (context, index) {
                 return MessageBubble(
-                  message: _messages[index],
+                  message: widget.contact.messages[index],
                   currentUserId: currentUserId,
                 );
               },

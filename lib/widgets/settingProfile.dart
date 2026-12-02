@@ -6,11 +6,13 @@ class Settingprofile extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subTitle,
+    this.onTap
   });
 
   final IconData icon;
   final String title;
   final String subTitle;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +32,8 @@ class Settingprofile extends StatelessWidget {
           fontSize: 11
         ),
       ),
-      trailing: Icon(Icons.chevron_right)
+      trailing: Icon(Icons.chevron_right),
+      onTap: onTap,
     );
   }
 }

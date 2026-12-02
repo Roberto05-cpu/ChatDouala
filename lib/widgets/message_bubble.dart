@@ -5,11 +5,13 @@ class MessageBubble extends StatelessWidget {
   const MessageBubble({
     super.key,
     required this.message,
-    required this.currentUserId
+    required this.currentUserId,
+    this.isHighlighted = false
   });
 
   final Message message;
   final String currentUserId;
+  final bool isHighlighted;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +29,7 @@ class MessageBubble extends StatelessWidget {
         ),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isMe? Colors.green.shade100 : Colors.grey.shade200,
+          color: isHighlighted ? Colors.yellow.shade200 : (isMe? Colors.green.shade100 : Colors.grey.shade200),
           borderRadius: BorderRadius.circular(15)
         ),
         child: Column(

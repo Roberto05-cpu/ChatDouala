@@ -47,8 +47,9 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
           return contact.name.toLowerCase().contains(_searchQuery.toLowerCase());}).toList();
 
     return Scaffold(
+      //backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        //backgroundColor: Colors.white,
         title: Text(
           "ChatDouala",
           style: TextStyle(

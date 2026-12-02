@@ -1,3 +1,4 @@
+import 'package:chat_douala/models/contact.dart';
 import 'package:chat_douala/pages/communities_screen.dart';
 import 'package:chat_douala/pages/conversations_screen.dart';
 import 'package:chat_douala/pages/profile_screen.dart';
@@ -5,7 +6,9 @@ import 'package:chat_douala/pages/update_screen.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, required this.contacts});
+
+  final List<Contact> contacts;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -28,7 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
         index: _currentIndex,
         children: [
           ConversationsScreen(),
-          UpdateScreen(),
+          UpdateScreen(contacts: widget.contacts,),
           CommunitiesScreen(),
           ProfileScreen()
         ],

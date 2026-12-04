@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "687116249233",
+    "project_id": "chat-douala",
+    "storage_bucket": "chat-douala.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:687116249233:android:7dd1a73c00dd01a6197730",
+        "android_client_info": {
+          "package_name": "com.example.chat_douala"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIQwIqmjYqhq7RlM6eFowFCX2eQBSVnAY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

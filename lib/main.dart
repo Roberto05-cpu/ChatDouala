@@ -2,11 +2,18 @@ import 'package:chat_douala/data/fake_data.dart';
 import 'package:chat_douala/models/contact.dart';
 import 'package:chat_douala/pages/conversations_screen.dart';
 import 'package:chat_douala/pages/home_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'package:flutter/material.dart';
 
 ValueNotifier<bool> isDarkMode = ValueNotifier(false);
 
-void main() {
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MyApp());
 }
 

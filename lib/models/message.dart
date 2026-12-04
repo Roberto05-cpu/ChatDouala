@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 enum MessageStatus { sent, delivered, read }
 
 class Message {
@@ -29,24 +31,23 @@ class Message {
     );
   }
 
-  Map<String, dynamic> toJson() {
+  Map<String, dynamic> toFirestore() {
     return {
-      'id': id,
       'senderId': senderId,
       'content': content,
-      'time': time.toIso8601String(),
-      'status': status
+      'time': Timestamp.fromDate(time),
+      'status': status.name
     };
   }
 
-  factory Message.fromJson(Map<String, dynamic> json) {
+  factory Message.fromFirestore(String id, Map<String, dynamic> data) {
     return Message(
-        id: json['id'],
-        senderId: json['senderId'],
-        content: json['content'],
-        time: DateTime.parse(json['time']),
+        id: id,
+        senderId: data['senderId'] ?? '',
+        content: data['content'] ?? '',
+        time: (data['time'] as Timestamp?)?.toDate() ?? DateTime.now(),
         status: MessageStatus.values.firstWhere(
-            (e) => e.name == json['status'],
+            (e) => e.name == data['status'],
             orElse: () => MessageStatus.sent
         )
     );

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:chat_douala/models/contact.dart';
 import 'package:chat_douala/models/message.dart';
 import 'package:chat_douala/widgets/message_bubble.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -22,11 +23,20 @@ class _ChatScreenState extends State<ChatScreen> {
   String _searchQuery = '';
   int _currentMatchIndex = 0;
 
+  CollectionReference<Map<String, dynamic>> get _messagesRef {
+    return FirebaseFirestore.instance
+        .collection('chats')
+        .doc(widget.contact.id)
+        .collection('messages');
+  }
+
+  List<Message> _allMessages = [];
+
   List<int> get _matchedIndices {
     if (_searchQuery.isEmpty) return [];
     final query = _searchQuery.toLowerCase();
 
-    return widget.contact.messages
+    return _allMessages
         .asMap()
         .entries
         .where((e) => e.value.content.toLowerCase().contains(query))
@@ -34,7 +44,7 @@ class _ChatScreenState extends State<ChatScreen> {
         .toList();
   }
 
-  void _sendMessage() {
+  void _sendMessage() async {
     final text = _messageController.text.trim();
 
     if (text.isEmpty) return;
@@ -47,31 +57,9 @@ class _ChatScreenState extends State<ChatScreen> {
         status: MessageStatus.sent
     );
 
-    setState(() {
-      widget.contact.messages.add(newMessage);
-    });
-
     _messageController.clear();
 
-    // simulation livre apres 5s
-    Timer(const Duration(seconds: 5), () {
-      final index = widget.contact.messages.indexWhere((m) => m.id == newMessage.id);
-      if (index != -1 && mounted) {
-        setState(() {
-          widget.contact.messages[index] = widget.contact.messages[index].copyWith(status: MessageStatus.delivered);
-        });
-      }
-    });
-
-    // simulation livre apres 10s
-    Timer(const Duration(seconds: 10), () {
-      final index = widget.contact.messages.indexWhere((m) => m.id == newMessage.id);
-      if (index != -1 && mounted) {
-        setState(() {
-          widget.contact.messages[index] = widget.contact.messages[index].copyWith(status: MessageStatus.read);
-        });
-      }
-    });
+    await _messagesRef.add(newMessage.toFirestore());
   }
 
   void _goToMatch(int direction) {
@@ -104,7 +92,6 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final matches = _matchedIndices;
 
     return Scaffold(
       //backgroundColor: Colors.white,
@@ -162,18 +149,18 @@ class _ChatScreenState extends State<ChatScreen> {
         actions: [
           if (_isSearching) ...[
             Text(
-              _searchQuery.isEmpty ? '' : '${matches.isEmpty ? 0 : _currentMatchIndex + 1} / ${matches.length}',
+              _searchQuery.isEmpty ? '' : '${_matchedIndices.isEmpty ? 0 : _currentMatchIndex + 1} / ${_matchedIndices.length}',
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.bold
               ),
             ),
             IconButton(
-                onPressed: matches.isEmpty ? null : () => _goToMatch(-1),
+                onPressed: _matchedIndices.isEmpty ? null : () => _goToMatch(-1),
                 icon: const Icon(Icons.keyboard_arrow_up)
             ),
             IconButton(
-                onPressed: matches.isEmpty ? null : () => _goToMatch(1),
+                onPressed: _matchedIndices.isEmpty ? null : () => _goToMatch(1),
                 icon: const Icon(Icons.keyboard_arrow_down)
             ),
             IconButton(
@@ -204,18 +191,37 @@ class _ChatScreenState extends State<ChatScreen> {
       body: Column(
         children: [
           Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              itemCount: widget.contact.messages.length,
-              itemBuilder: (context, index) {
-                final isHighlighted = matches.isNotEmpty && matches[_currentMatchIndex] == index;
-                return MessageBubble(
-                  message: widget.contact.messages[index],
-                  currentUserId: currentUserId,
-                  isHighlighted: isHighlighted,
-                );
-              },
-            ),
+            child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                stream: _messagesRef.orderBy('time', descending: false).snapshots(),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(child: CircularProgressIndicator(),);
+                  }
+
+                  if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+                    return const Center(child: Text("Aucun message. Dis bonjour !"),);
+                  }
+
+                  _allMessages = snapshot.data!.docs.map((doc) => Message.fromFirestore(
+                    doc.id, doc.data())).toList();
+
+                  final matches = _matchedIndices;
+
+                  return ListView.builder(
+                    controller: _scrollController,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    itemCount: _allMessages.length,
+                    itemBuilder: (context, index) {
+                      final isHighLighted = matches.isNotEmpty && _currentMatchIndex < matches.length && matches[_currentMatchIndex] == index;
+                      return MessageBubble(
+                          message: _allMessages[index],
+                          currentUserId: currentUserId,
+                        isHighlighted: isHighLighted,
+                      );
+                    },
+                  );
+                }
+            )
           ),
           SafeArea(
             top: false,

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:chat_douala/models/contact.dart';
 import 'package:chat_douala/models/message.dart';
 import 'package:chat_douala/widgets/message_bubble.dart';
@@ -6,7 +7,7 @@ import 'package:flutter/material.dart';
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key, required this.contact});
 
-  final Contact contact;
+   final Contact contact;
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -38,18 +39,39 @@ class _ChatScreenState extends State<ChatScreen> {
 
     if (text.isEmpty) return;
 
+    final newMessage = Message(
+        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        senderId: currentUserId,
+        content: text,
+        time: DateTime.now(),
+        status: MessageStatus.sent
+    );
+
     setState(() {
-      widget.contact.messages.add(
-        Message(
-            id: DateTime.now().microsecondsSinceEpoch.toString(),
-            senderId: currentUserId,
-            content: text,
-            time: DateTime.now()
-        )
-      );
+      widget.contact.messages.add(newMessage);
     });
 
     _messageController.clear();
+
+    // simulation livre apres 5s
+    Timer(const Duration(seconds: 5), () {
+      final index = widget.contact.messages.indexWhere((m) => m.id == newMessage.id);
+      if (index != -1 && mounted) {
+        setState(() {
+          widget.contact.messages[index] = widget.contact.messages[index].copyWith(status: MessageStatus.delivered);
+        });
+      }
+    });
+
+    // simulation livre apres 10s
+    Timer(const Duration(seconds: 10), () {
+      final index = widget.contact.messages.indexWhere((m) => m.id == newMessage.id);
+      if (index != -1 && mounted) {
+        setState(() {
+          widget.contact.messages[index] = widget.contact.messages[index].copyWith(status: MessageStatus.read);
+        });
+      }
+    });
   }
 
   void _goToMatch(int direction) {
